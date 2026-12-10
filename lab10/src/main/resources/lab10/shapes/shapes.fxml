@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.Pane?>
+
+<BorderPane prefWidth="800" prefHeight="600" minWidth="420" minHeight="320"
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="lab10.shapes.ShapesController">
+    <top>
+        <FlowPane hgap="8" vgap="8">
+            <padding>
+                <Insets top="8" right="8" bottom="8" left="8"/>
+            </padding>
+            <Button text="Круг" onAction="#onAddCircle"/>
+            <Button text="Эллипс" onAction="#onAddEllipse"/>
+            <Button text="Прямоугольник" onAction="#onAddRectangle"/>
+            <Button text="Квадрат" onAction="#onAddSquare"/>
+            <Button text="Треугольник" onAction="#onAddTriangle"/>
+            <Button text="Очистить" onAction="#onClear"/>
+        </FlowPane>
+    </top>
+    <center>
+        <Pane fx:id="canvasHolder">
+            <Canvas fx:id="canvas"
+                    onMousePressed="#onMousePressed"
+                    onMouseDragged="#onMouseDragged"
+                    onMouseReleased="#onMouseReleased"/>
+        </Pane>
+    </center>
+    <bottom>
+        <Label fx:id="statusLabel" wrapText="true" maxWidth="Infinity">
+            <padding>
+                <Insets top="6" right="8" bottom="6" left="8"/>
+            </padding>
+        </Label>
+    </bottom>
+</BorderPane>
